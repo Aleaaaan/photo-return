@@ -1,0 +1,29 @@
+<!-- views/admin/register.ejs -->
+<%- include('../layout', { body: `
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">管理员注册</h4>
+            </div>
+            <div class="card-body">
+                <% if (error) { %>
+                    <div class="alert alert-danger"><%= error %></div>
+                <% } %>
+                <form method="POST" action="/admin/register">
+                    <div class="mb-3">
+                        <label class="form-label">用户名</label>
+                        <input type="text" name="username" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">密码</label>
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">注册</button>
+                </form>
+                <p class="mt-3 text-center">已有账号？ <a href="/admin/login">立即登录</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+` }) %>

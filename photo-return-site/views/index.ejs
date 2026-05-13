@@ -1,0 +1,30 @@
+<!-- views/index.ejs -->
+<%- include('layout', { body: `
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <div class="card shadow-sm">
+            <div class="card-body p-5">
+                <h1 class="display-5 mb-4">📸 漫展返图站</h1>
+                <p class="lead">摄影师分享返图，观众下载原图</p>
+                <hr>
+                <div class="mt-4">
+                    <h4>观众入口</h4>
+                    <form action="/guest/lookup" method="POST" class="mt-3">
+                        <div class="input-group mb-3">
+                            <input type="text" name="shareCode" class="form-control form-control-lg" placeholder="输入分享码，例如: AbC3dEfG" required>
+                            <button class="btn btn-primary btn-lg" type="submit"><i class="fas fa-eye"></i> 查看返图</button>
+                        </div>
+                    </form>
+                    <div class="mt-4">
+                        <p class="text-muted">或者直接访问链接: <code>http://域名/gallery/分享码</code></p>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <a href="/admin/login" class="btn btn-outline-secondary"><i class="fas fa-lock"></i> 管理员登录</a>
+                    <a href="/admin/register" class="btn btn-outline-secondary"><i class="fas fa-user-plus"></i> 注册新管理员</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+` }) %>
